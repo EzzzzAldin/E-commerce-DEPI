@@ -6,6 +6,10 @@ import CartView from "./components/cart/CartView";
 import NotFound from "./components/ui/NotFound";
 import ProductDetailsPage from "./pages/ProductDetailsPage";
 import Reviews from "./components/product/Reviews";
+import LoginForm from "./components/auth/LoginForm";
+import SignUpForm from "./components/auth/SignUpForm";
+import CheckoutView from "./components/checkout/CheckoutView";
+import ProductConfirmation from "./components/checkout/ProductConfirmation";
 
 function App() {
   // L1 => Data => (Sates & Global Data)
@@ -80,6 +84,10 @@ function App() {
           <Route path="/products/:id" element={<ProductDetailsPage />}>
             <Route path="reviews" element={<Reviews />} />
           </Route>
+          <Route path="/login" element={<LoginForm />} />
+          <Route path="/signup" element={<SignUpForm />} />
+          <Route path="/checkout" element={<CheckoutView />} />
+          <Route path="/order-confirmation" element={<ProductConfirmation />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
