@@ -1,13 +1,34 @@
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "react-router";
+import { loginSchema } from "../../schemas/authSchemas";
 
-function LoginForm({ errors = {} }) {
+function LoginForm() {
+  // L1 => States & Global Data & Decalar Hooks
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(loginSchema),
+  });
+  // L2 => Api Call
+  // L3 => Handler
+  const submitHandler = (data) => {
+    // Success Case
+    console.log("Submitted", data.email, data.password);
+  };
   // L4 => View
   return (
     <section className="login-form max-w-page mx-auto px-4 py-16">
       <div className="mx-auto w-full max-w-2xl">
         <h1 className="text-2xl font-bold text-gray-800">Sign in</h1>
 
-        <form noValidate className="mt-8 flex flex-col gap-6">
+        <form
+          noValidate
+          onSubmit={handleSubmit(submitHandler)}
+          className="mt-8 flex flex-col gap-6"
+        >
           <div>
             <label htmlFor="login-email" className="text-sm text-gray-600">
               Email <span className="text-red-off">*</span>
@@ -19,11 +40,14 @@ function LoginForm({ errors = {} }) {
             >
               <input
                 id="login-email"
+                {...register("email")}
                 name="email"
                 type="email"
                 placeholder="Email address"
                 aria-invalid={errors.email ? "true" : undefined}
-                aria-describedby={errors.email ? "login-email-error" : undefined}
+                aria-describedby={
+                  errors.email ? "login-email-error" : undefined
+                }
                 className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-gray-800 placeholder:text-gray-400"
               />
               <span aria-hidden="true" className="pr-3 text-base text-gray-400">
@@ -36,7 +60,7 @@ function LoginForm({ errors = {} }) {
                 role="alert"
                 className="mt-1 text-xs text-red-off"
               >
-                {errors.email}
+                {errors.email.message}
               </p>
             )}
           </div>
@@ -52,6 +76,7 @@ function LoginForm({ errors = {} }) {
             >
               <input
                 id="login-password"
+                {...register("password")}
                 name="password"
                 type="password"
                 placeholder="password"
@@ -88,7 +113,7 @@ function LoginForm({ errors = {} }) {
                 role="alert"
                 className="mt-1 text-xs text-red-off"
               >
-                {errors.password}
+                {errors.password.message}
               </p>
             )}
           </div>
@@ -106,10 +131,7 @@ function LoginForm({ errors = {} }) {
               />
               Remember for 30 days
             </label>
-            <a
-              href="#"
-              className="text-sm text-gray-600 hover:text-gray-800"
-            >
+            <a href="#" className="text-sm text-gray-600 hover:text-gray-800">
               Forgot password
             </a>
           </div>
@@ -121,7 +143,7 @@ function LoginForm({ errors = {} }) {
           )}
 
           <button
-            type="button"
+            type="submit"
             className="w-full rounded-md bg-neutral-300 py-4 text-sm font-bold text-white"
           >
             SIGN IN

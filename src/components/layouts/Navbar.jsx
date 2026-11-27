@@ -136,10 +136,10 @@ function Navbar({ cartCount = 0, onSearchChange, searchValue = "" }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-5">
-            <button type="button" className="flex items-center gap-2 text-sm">
+            <Link to="/login" className="flex items-center gap-2 text-sm">
               <UserIcon className="size-5" />
               Sign in
-            </button>
+            </Link>
             <button type="button" className="flex items-center gap-2 text-sm">
               <HeartIcon className="size-5" />
               Favorites
